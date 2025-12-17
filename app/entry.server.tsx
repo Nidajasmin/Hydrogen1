@@ -1,3 +1,5 @@
+// app/entry.server.tsx
+
 import {ServerRouter} from 'react-router';
 import {isbot} from 'isbot';
 import {renderToReadableStream} from 'react-dom/server';
@@ -20,6 +22,18 @@ export default async function handleRequest(
       storeDomain: context.env.PUBLIC_STORE_DOMAIN,
     },
   });
+
+  // --- START: SIMPLIFIED MODIFICATION ---
+  
+  // Get the original CSP header
+  let csp = header;
+  
+  // Simply append our img-src directive to the end.
+  // If an img-src already exists, this one will take precedence.
+  // If it doesn't exist, this will create it.
+  csp += ` img-src 'self' data: https://cdn.shopify.com https://cdn.sanity.io/images;`;
+  
+  // --- END: MODIFICATION ---
 
   const body = await renderToReadableStream(
     <NonceProvider>
@@ -44,7 +58,9 @@ export default async function handleRequest(
   }
 
   responseHeaders.set('Content-Type', 'text/html');
-  responseHeaders.set('Content-Security-Policy', header);
+  
+  // Set the modified CSP header
+  responseHeaders.set('Content-Security-Policy', csp);
 
   return new Response(body, {
     headers: responseHeaders,

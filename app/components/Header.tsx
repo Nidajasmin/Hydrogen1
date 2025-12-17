@@ -56,6 +56,60 @@ export function HeaderMenu({
 
   return (
     <nav className={className} role="navigation">
+
+           {/* Manual About link */}
+    {/* <NavLink
+      to="/about"
+      className="header-menu-item"
+      prefetch="intent"
+      style={activeLinkStyle}
+      onClick={close}
+    >
+      About
+    </NavLink> */}
+
+
+    <NavLink
+      to="/landing"
+      className="header-menu-item"
+      prefetch="intent"
+      style={activeLinkStyle}
+      onClick={close}
+    >
+      Landing
+    </NavLink>
+      {/* --- CORRECTED LINK --- */}
+      <NavLink
+        to="/pages/about"  // <-- CHANGE THIS LINE
+        className="header-menu-item"
+        prefetch="intent"
+        style={activeLinkStyle}
+        onClick={close}
+      >
+        About Us
+      </NavLink>
+       {/* --- ADD YOUR NEW CONTACT PAGE LINK HERE --- */}
+      <NavLink
+        to="/pages/contact" 
+        className="header-menu-item"
+        prefetch="intent"
+        style={activeLinkStyle}
+        onClick={close}
+      >
+        Contact
+      </NavLink>
+
+      {/* --- ADD YOUR NEW FAQ PAGE LINK HERE --- */}
+      <NavLink
+        to="/pages/privacy-policy"  
+        className="header-menu-item"
+        prefetch="intent"
+        style={activeLinkStyle}
+        onClick={close}
+      >
+        FAQs
+      </NavLink>
+    
       {viewport === 'mobile' && (
         <NavLink
           end
@@ -66,6 +120,18 @@ export function HeaderMenu({
         >
           Home
         </NavLink>
+      )}
+      {viewport === 'mobile' && (
+        <NavLink
+          end
+          onClick={close}
+          prefetch="intent"
+          style={activeLinkStyle}
+          to="/"
+        >
+          Home
+        </NavLink>
+        
       )}
       {(menu || FALLBACK_HEADER_MENU).items.map((item) => {
         if (!item.url) return null;
