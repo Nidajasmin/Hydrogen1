@@ -1,12 +1,17 @@
 // app/lib/image.ts
 import { createImageUrlBuilder } from '@sanity/image-url';
 import type { SanityImageSource } from '@sanity/image-url';
-import { sanityConfig } from './sanity.client';
 
-// Create the builder using the shared configuration
+// Define the config directly here to ensure it's always available
+const sanityConfig = {
+  projectId: 'b6pi7tci',
+  dataset: 'production',
+};
+
+// Create the builder using this explicit configuration
 const builder = createImageUrlBuilder(sanityConfig);
 
-// The urlFor function needs the image source
+// The urlFor function now only needs the image source
 export function urlFor(source: SanityImageSource) {
   return builder.image(source);
 }
